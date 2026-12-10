@@ -24,6 +24,30 @@
           "value": "谱向下封闭意味着，只要有词在第 r 阶段首次出现，每个更早的阶段也都有词首次出现。猜想涵盖词长没有上界的语言。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence includes stage zero and permits every factor to be empty. An empty base gives the empty spectrum, and a nonempty base realizes zero.",
+        "correspondence": {
+          "conclusion": "For each natural q at most r the target gives membership of q in the spectrum of attained minimum iteration depths.",
+          "correspondence": "The pair-list witnesses implement literal factorization. The depth predicate asserts an occurrence and excludes every earlier occurrence. The final implication is the pointwise interval inclusion.",
+          "definitions": "The definitions from Section 2 and Section 10 are expressed by alternating factors, a fixed-degree recurrence from B and minimum appearance over all positive degrees.",
+          "hypotheses": "A and B are arbitrary languages. Each occurrence uses a positive degree throughout its history. Downward closure is conditional on attainment of depth r.",
+          "reviewer": "site-review-RQVDRZ13rdssK5vnfHf_Xx3U_QgWZGTAUXUYo1oh27c",
+          "scope": "The frozen manuscript documents the extension from Hughes’s finite alphabet to the target’s arbitrary alphabet type. Section 14 No-Gap Program item 3 revisits the same arbitrary-language depth question.",
+          "source_statement": "Hughes’s Section 10 conjecture on page 8 asks whether every natural depth up through an attained depth belongs to the spectrum of arbitrary languages."
+        },
+        "dependencies": "The proposition imports Mathlib for natural numbers, lists and sets. The mathematical definitions come from Hughes, Sections 2 and 10, and the cited upstream theorem supplies the proposed proof.",
+        "domains": "Words are finite lists and languages are sets of words over a shared alphabet type. Stages are natural numbers and the degree that witnesses an occurrence is positive.",
+        "evidence": {
+          "audit_sha256": "91144ccdca9d4911afd5b746727bcfbce957c82fc87b989f2c13e729b9bc232b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8ab96af96363dff235c08539cf6ed922b843f77bcba71e2a307c9e0e10a7815"
+        },
+        "nonvacuity": "For a unary alphabet, source containing just the one-letter word and base containing just the empty word, depths zero and one both occur.",
+        "preparer": "site-publication-7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
+        "reviewer": "site-review-RQVDRZ13rdssK5vnfHf_Xx3U_QgWZGTAUXUYo1oh27c",
+        "source_sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458",
+        "target_digest": "95186b0008e96a9252c8f5156087dffa24856b32d5ab2f25cc91da1cae260f7d"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
         "sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "95186b0008e96a9252c8f5156087dffa24856b32d5ab2f25cc91da1cae260f7d"
     }
   }
