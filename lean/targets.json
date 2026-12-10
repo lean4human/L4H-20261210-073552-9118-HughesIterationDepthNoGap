@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073552-9118-HughesIterationDepthNoGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Sigma$ be an alphabet and $A,B\\subseteq\\Sigma^*$ be arbitrary languages. For a language $C\\subseteq\\Sigma^*$ and a positive integer $k$, define $A\\mathbin{\\triangleleft_k}C$ to consist of the words $x_1y_1\\cdots x_ky_kx_{k+1}$ with $y_1\\cdots y_k\\in A$, $x_1\\cdots x_{k+1}\\in C$, and all factors in $\\Sigma^*$. For each fixed $k\\ge 1$, put\n$$\nB^{(k)}_0=B,\\qquad B^{(k)}_{m+1}=A\\mathbin{\\triangleleft_k}B^{(k)}_m.\n$$\nFor each word $w$ that occurs at some stage for some positive degree, define its minimum iteration depth and the spectrum of those depths by\n$$\ni_{A,B}(w)=\\min\\{m\\ge 0\\mid \\exists k\\ge 1,\\ w\\in B^{(k)}_m\\},\\qquad\nI(A,B)=\\{i_{A,B}(w)\\mid w\\in\\textstyle\\bigcup_{k\\ge 1,\\,m\\ge 0} B^{(k)}_m\\}.\n$$\nDoes $r\\in I(A,B)$ imply $\\{0,\\ldots,r\\}\\subseteq I(A,B)$ for every $r\\ge 0$?",
+          "title": "Hughes’s Iteration-Depth No-Gap Conjecture",
+          "value": "Downward closure means that whenever a first occurrence requires r stages, every smaller stage occurs as the first occurrence of some word. The conjecture asks for this property even when the languages have no bound on word length."
+        },
+        "zh": {
+          "statement": "设 $\\Sigma$ 为字母表，$A,B\\subseteq\\Sigma^*$ 为任意语言。对语言 $C\\subseteq\\Sigma^*$ 和正整数 $k$，定义 $A\\mathbin{\\triangleleft_k}C$ 为所有形如 $x_1y_1\\cdots x_ky_kx_{k+1}$ 的词所成的集合，其中 $y_1\\cdots y_k\\in A$，$x_1\\cdots x_{k+1}\\in C$，各因子均属于 $\\Sigma^*$。对每个固定的 $k\\ge 1$，令\n$$\nB^{(k)}_0=B,\\qquad B^{(k)}_{m+1}=A\\mathbin{\\triangleleft_k}B^{(k)}_m.\n$$\n对每个在某个正插入度的某一阶段出现的词 $w$，定义其最小迭代深度以及由这些深度组成的谱\n$$\ni_{A,B}(w)=\\min\\{m\\ge 0\\mid \\exists k\\ge 1,\\ w\\in B^{(k)}_m\\},\\qquad\nI(A,B)=\\{i_{A,B}(w)\\mid w\\in\\textstyle\\bigcup_{k\\ge 1,\\,m\\ge 0} B^{(k)}_m\\}.\n$$\n对每个 $r\\ge 0$，若 $r\\in I(A,B)$，是否必有 $\\{0,\\ldots,r\\}\\subseteq I(A,B)$？",
+          "title": "Hughes 迭代深度无间隙猜想",
+          "value": "谱向下封闭意味着，只要有词在第 r 阶段首次出现，每个更早的阶段也都有词首次出现。猜想涵盖词长没有上界的语言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles E. Hughes"
+        ],
+        "locator": "§10, p. 8, Conjecture (Iteration-Depth No-Gap Conjecture), with the definition of the spectrum on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Hughes posed the arbitrary-language conjecture and proved downward closure for finite languages in Theorem 8. TrureTuring’s fixed declaration D5.S1.Words.IterationDepthNoGap.result proves the conjecture over arbitrary alphabets.",
+        "revision": "7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
+        "sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458"
+      },
+      "state": "preparing",
+      "target_digest": "95186b0008e96a9252c8f5156087dffa24856b32d5ab2f25cc91da1cae260f7d"
+    }
+  }
 }
