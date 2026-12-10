@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The alphabet can be empty and either language can be empty or consist solely of the empty word.",
+      "clause": "alphabet-and-languages",
+      "conclusion": "The depth implication is required for every pair of languages over every alphabet in the target universe.",
+      "definitions": "A word is a finite list over the alphabet and a language is a set of those lists.",
+      "dependencies": "Lean lists model words in the free monoid and Lean sets allow languages of arbitrary cardinality.",
+      "hypotheses": "The two languages share the same alphabet and are unconstrained sets of its finite words.",
+      "nonvacuity": "A singleton alphabet with the singleton empty-word base already gives a language pair realizing depth zero.",
+      "quantifiers": "The target universally quantifies over the alphabet type, both languages and the candidate depth.",
+      "scope_and_credit": "Hughes takes a finite alphabet in Section 2. The frozen assumptions explicitly document the extension to arbitrary alphabets proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree one there is one source piece and there are two base pieces, each permitted to be the empty word.",
+      "clause": "literal-insertion",
+      "conclusion": "An output belongs to the insertion language exactly when those concatenation and interleaving conditions hold for some factorization.",
+      "definitions": "The first projections and the tail form the base word, the second projections form the source word, and the interleaving is the output.",
+      "dependencies": "The pair, base and source helpers use list append, map and flatten to keep the order within each factor and within the factor sequence.",
+      "hypotheses": "The source concatenation must belong to A and the base concatenation including the tail must belong to the current language C.",
+      "nonvacuity": "A pair with empty first component and a tail equal to a base word supplies a degree-one witness from any chosen source word.",
+      "quantifiers": "For each positive degree in the histories, insertion membership has witnesses consisting of exactly k pairs and one final base factor.",
+      "scope_and_credit": "This is Hughes’s literal insertion in Section 2, with arbitrary alphabet scope as stated in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All factors may be empty simultaneously when both input languages contain the empty word.",
+      "clause": "empty-factors",
+      "conclusion": "Every allowed factorization participates in membership and can be used at a stage of the fixed-degree recursion.",
+      "definitions": "Each factor is a Lean list, so the empty list is an available choice for every component and for the tail.",
+      "dependencies": "The helper definitions use ordinary concatenation, whose identity is the empty list, and the recursive equation keeps k unchanged.",
+      "hypotheses": "The constraints require membership of the concatenated words in the input languages, while permitting empty individual factors.",
+      "nonvacuity": "If the source language contains the word a, a degree-one insertion into the empty base word yields a using empty base pieces.",
+      "quantifiers": "The existential list of pairs and the tail range over arbitrary words, and each iteration is indexed by a single degree.",
+      "scope_and_credit": "Hughes explicitly permits length-zero factors in Section 2. The same convention is used in the cited TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero is available for every positive degree, with membership exactly the membership of the base language.",
+      "clause": "fixed-degree-stages",
+      "conclusion": "The recursive family realizes the displayed zero stage and successor equation for every positive degree.",
+      "definitions": "The zero stage is B and each successor is obtained by inserting A into the preceding stage at the same degree k.",
+      "dependencies": "The successor equation uses the literal fixed-degree insertion already anchored in the preceding clauses.",
+      "hypotheses": "The appearance predicate supplies the positivity requirement on k, while stage indices are natural numbers.",
+      "nonvacuity": "A word in B witnesses an appearance at stage zero, for which degree one is an available choice.",
+      "quantifiers": "The recurrence is parameterized by k throughout each history, and stage membership ranges over positive values of that parameter.",
+      "scope_and_credit": "The zero-based recursion is the iterated insertion convention in Section 2 that Hughes uses in Section 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero the earlier-stage exclusion is vacuous and the explicit appearance requirement still applies.",
+      "clause": "minimum-depth",
+      "conclusion": "The minimality condition places precisely the stage in the displayed minimum when that minimum exists.",
+      "definitions": "The appearance predicate and earlier-stage exclusion together express that m is the least stage in the cross-degree set of occurrences.",
+      "dependencies": "The equivalence between a minimum and an attained lower bound uses the usual well-ordering of the natural numbers.",
+      "hypotheses": "A depth witness requires an occurrence at a natural stage under a positive degree, hence the set minimized over is nonempty.",
+      "nonvacuity": "For every word in B, stage zero witnesses the minimum with degree one and no earlier stage to check.",
+      "quantifiers": "There exists a positive degree realizing the chosen stage, and for every earlier natural stage every positive degree fails to realize that word.",
+      "scope_and_credit": "This is the minimum across fixed-degree histories in Section 10, with Section 2 specifying the history for each degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If B is empty all stages are empty and the spectrum is empty. If B is nonempty, zero belongs to the spectrum.",
+      "clause": "attained-spectrum",
+      "conclusion": "Spectrum membership asserts attainment by at least one word, with no requirement on how many words attain the depth.",
+      "definitions": "The set comprehension takes the image of the minimum-depth assignment on the union of the positive-degree stages.",
+      "dependencies": "The spectrum uses the existing minimum-depth predicate, so its membership witness includes both occurrence and earlier-stage exclusion.",
+      "hypotheses": "The occurrence conjunct restricts witnesses to the union over degrees k at least one and stages m at least zero.",
+      "nonvacuity": "For B containing the empty word, its depth-zero witness places zero in the spectrum for every choice of A.",
+      "quantifiers": "A natural number belongs to the spectrum exactly when there exists a finite word with that minimum depth.",
+      "scope_and_credit": "The zero-based set of attained depths is the spectrum I(A,B) in Section 10 of Hughes’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r is zero the only requested depth is zero. For an empty spectrum the premise never holds.",
+      "clause": "downward-closure",
+      "conclusion": "The conclusion is downward closure from r to every q at most r and allows individual witnesses for each such q.",
+      "definitions": "The lower interval from zero through r equals the set of natural q with q at most r, and inclusion is pointwise membership.",
+      "dependencies": "The implication refers to the attained minimum-depth spectrum defined using all positive fixed-degree histories.",
+      "hypotheses": "The premise is exactly that r is attained as a minimum depth, with the alphabet scope stated in the frozen assumptions.",
+      "nonvacuity": "A unary alphabet with source containing only its letter and base containing only the empty word realizes depths zero and one.",
+      "quantifiers": "For every alphabet, both languages and every natural r, assumption of membership at r yields membership for each natural q with q at most r.",
+      "scope_and_credit": "Hughes poses the arbitrary-language implication in Section 10 and proves the finite-language case of downward closure in Theorem 8. TrureTuring proves the frozen extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8ab96af96363dff235c08539cf6ed922b843f77bcba71e2a307c9e0e10a7815",
+  "repository": "lean4human/L4H-20261210-073552-9118-HughesIterationDepthNoGap",
+  "reviewer_operation": "site-review-RQVDRZ13rdssK5vnfHf_Xx3U_QgWZGTAUXUYo1oh27c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and its assumptions are covered by the alphabet and language domain, literal factorization with empty factors, fixed positive degree and stage zero, minimum across all positive degrees, the attained spectrum and the downward-closure implication. Hughes’s Section 2 on page 2 supplies the insertion and recurrence, and Section 10 on pages 7–8 supplies the minimum, spectrum and conjecture. Section 14 No-Gap Program item 3 revisits the arbitrary-language depth case. The frozen assumptions explicitly identify the extension to arbitrary alphabets. Theorem 8 is credited for the finite-language downward-closure result.",
+  "source_digest": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458",
+  "target_id": "proposition"
+}

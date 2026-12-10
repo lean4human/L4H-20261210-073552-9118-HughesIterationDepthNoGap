@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Sigma$ be an alphabet and $A,B\\subseteq\\Sigma^*$ be arbitrary languages.",
+      "id": "alphabet-and-languages",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : Type) (A B : Set (List α)) (r : Nat),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a language $C\\subseteq\\Sigma^*$ and a positive integer $k$, define $A\\mathbin{\\triangleleft_k}C$ to consist of the words $x_1y_1\\cdots x_ky_kx_{k+1}$ with $y_1\\cdots y_k\\in A$, $x_1\\cdots x_{k+1}\\in C$, and all factors in $\\Sigma^*$.",
+      "id": "literal-insertion",
+      "lean_fragment": "private def hughesPairOutput {α : Type*}\n    (pieces : List (List α × List α)) (tail : List α) : List α :=\n  (pieces.map (fun p => p.1 ++ p.2)).flatten ++ tail\n\nprivate def hughesBaseWord {α : Type*}\n    (pieces : List (List α × List α)) (tail : List α) : List α :=\n  (pieces.map Prod.fst).flatten ++ tail\n\nprivate def hughesSourceWord {α : Type*} (pieces : List (List α × List α)) : List α :=\n  (pieces.map Prod.snd).flatten\n\n/-- Literal insertion of degree k with empty factors allowed. -/\ndef hughesFixedDegreeInsertion {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Set (List α) :=\n  {w | ∃ pieces : List (List α × List α), pieces.length = k ∧\n      ∃ tail : List α, hughesBaseWord pieces tail ∈ B ∧ hughesSourceWord pieces ∈ A ∧\n        hughesPairOutput pieces tail = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every factor may be the empty word. Each iteration uses a single positive degree for all its stages.",
+      "id": "empty-factors",
+      "lean_fragment": "/-- Literal insertion of degree k with empty factors allowed. -/\ndef hughesFixedDegreeInsertion {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Set (List α) :=\n  {w | ∃ pieces : List (List α × List α), pieces.length = k ∧\n      ∃ tail : List α, hughesBaseWord pieces tail ∈ B ∧ hughesSourceWord pieces ∈ A ∧\n        hughesPairOutput pieces tail = w}\n\n/-- Repeat insertion at the same degree, starting with B at stage zero. -/\ndef hughesFixedDegreeIterate {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Nat → Set (List α)\n  | 0 => B\n  | m + 1 => hughesFixedDegreeInsertion k A (hughesFixedDegreeIterate k A B m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed $k\\ge 1$, put\n$$\nB^{(k)}_0=B,\\qquad B^{(k)}_{m+1}=A\\mathbin{\\triangleleft_k}B^{(k)}_m.\n$$",
+      "id": "fixed-degree-stages",
+      "lean_fragment": "/-- Repeat insertion at the same degree, starting with B at stage zero. -/\ndef hughesFixedDegreeIterate {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Nat → Set (List α)\n  | 0 => B\n  | m + 1 => hughesFixedDegreeInsertion k A (hughesFixedDegreeIterate k A B m)\n\ndef hughesAppearsAt {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) : Prop :=\n  ∃ k, 0 < k ∧ w ∈ hughesFixedDegreeIterate k A B m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each word $w$ that occurs at some stage for some positive degree, define its minimum iteration depth and the spectrum of those depths by\n$$\ni_{A,B}(w)=\\min\\{m\\ge 0\\mid \\exists k\\ge 1,\\ w\\in B^{(k)}_m\\},\\qquad",
+      "id": "minimum-depth",
+      "lean_fragment": "def hughesAppearsAt {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) : Prop :=\n  ∃ k, 0 < k ∧ w ∈ hughesFixedDegreeIterate k A B m\n\ndef hughesHasIterationDepth {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) :\n    Prop :=\n  hughesAppearsAt A B w m ∧ ∀ n < m, ¬ hughesAppearsAt A B w n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I(A,B)=\\{i_{A,B}(w)\\mid w\\in\\textstyle\\bigcup_{k\\ge 1,\\,m\\ge 0} B^{(k)}_m\\}.",
+      "id": "attained-spectrum",
+      "lean_fragment": "def hughesHasIterationDepth {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) :\n    Prop :=\n  hughesAppearsAt A B w m ∧ ∀ n < m, ¬ hughesAppearsAt A B w n\n\ndef hughesIterationDepthSpectrum {α : Type*} (A B : Set (List α)) : Set Nat :=\n  {m | ∃ w, hughesHasIterationDepth A B w m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $r\\in I(A,B)$ imply $\\{0,\\ldots,r\\}\\subseteq I(A,B)$ for every $r\\ge 0$?",
+      "id": "downward-closure",
+      "lean_fragment": "/-- Every natural number up to an attained minimum depth is also attained. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) (A B : Set (List α)) (r : Nat),\n    r ∈ hughesIterationDepthSpectrum A B → ∀ q ≤ r, q ∈ hughesIterationDepthSpectrum A B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the initial-interval property of the minimum iteration-depth spectrum for arbitrary languages over any alphabet in the target universe. It retains zero as the first stage and holds the insertion degree constant within each history.",
+      "credit": "Charles E. Hughes posed the arbitrary-language conjecture for a finite alphabet in arXiv:2608.27755v1, Section 10, and proved downward closure for finite languages in Theorem 8. TrureTuring’s D5.S1.Words.IterationDepthNoGap.result proves the frozen arbitrary-alphabet proposition.",
+      "motivation": "The spectrum records the stages at which some word first appears when all fixed positive insertion degrees are considered. The question asks whether attaining a depth forces attainment of every earlier depth.",
+      "statement": "Let $\\Sigma$ be an alphabet and $A,B\\subseteq\\Sigma^*$ be arbitrary languages. For a language $C\\subseteq\\Sigma^*$ and a positive integer $k$, define $A\\mathbin{\\triangleleft_k}C$ to consist of the words $x_1y_1\\cdots x_ky_kx_{k+1}$ with $y_1\\cdots y_k\\in A$, $x_1\\cdots x_{k+1}\\in C$, and all factors in $\\Sigma^*$. For each fixed $k\\ge 1$, put\n$$\nB^{(k)}_0=B,\\qquad B^{(k)}_{m+1}=A\\mathbin{\\triangleleft_k}B^{(k)}_m.\n$$\nFor each word $w$ that occurs at some stage for some positive degree, define its minimum iteration depth and the spectrum of those depths by\n$$\ni_{A,B}(w)=\\min\\{m\\ge 0\\mid \\exists k\\ge 1,\\ w\\in B^{(k)}_m\\},\\qquad\nI(A,B)=\\{i_{A,B}(w)\\mid w\\in\\textstyle\\bigcup_{k\\ge 1,\\,m\\ge 0} B^{(k)}_m\\}.\n$$\nDoes $r\\in I(A,B)$ imply $\\{0,\\ldots,r\\}\\subseteq I(A,B)$ for every $r\\ge 0$?",
+      "title": "Hughes’s Iteration-Depth No-Gap Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题把谱的向下封闭性表述为自然数上的全称蕴含。它允许任意字母表和任意语言，保留第零阶段，并在每条迭代历史中固定插入度。",
+      "credit": "Charles E. Hughes 在 arXiv:2608.27755v1 第 10 节提出有限字母表上任意语言的猜想，并在定理 8 证明有限语言的向下封闭性。TrureTuring 的 D5.S1.Words.IterationDepthNoGap.result 证明冻结稿采用的任意字母表命题。",
+      "motivation": "每个词的最小迭代深度取遍各固定正插入度的阶段。猜想问的是，只要某个最小深度能够达到，所有更小的深度是否也能达到。",
+      "statement": "设 $\\Sigma$ 为字母表，$A,B\\subseteq\\Sigma^*$ 为任意语言。对语言 $C\\subseteq\\Sigma^*$ 和正整数 $k$，定义 $A\\mathbin{\\triangleleft_k}C$ 为所有形如 $x_1y_1\\cdots x_ky_kx_{k+1}$ 的词所成的集合，其中 $y_1\\cdots y_k\\in A$，$x_1\\cdots x_{k+1}\\in C$，各因子均属于 $\\Sigma^*$。对每个固定的 $k\\ge 1$，令\n$$\nB^{(k)}_0=B,\\qquad B^{(k)}_{m+1}=A\\mathbin{\\triangleleft_k}B^{(k)}_m.\n$$\n对每个在某个正插入度的某一阶段出现的词 $w$，定义其最小迭代深度以及由这些深度组成的谱\n$$\ni_{A,B}(w)=\\min\\{m\\ge 0\\mid \\exists k\\ge 1,\\ w\\in B^{(k)}_m\\},\\qquad\nI(A,B)=\\{i_{A,B}(w)\\mid w\\in\\textstyle\\bigcup_{k\\ge 1,\\,m\\ge 0} B^{(k)}_m\\}.\n$$\n对每个 $r\\ge 0$，若 $r\\in I(A,B)$，是否必有 $\\{0,\\ldots,r\\}\\subseteq I(A,B)$？",
+      "title": "Hughes 迭代深度无间隙猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073552-9118-HughesIterationDepthNoGap",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes stage zero and permits every factor to be empty. An empty base gives the empty spectrum, and a nonempty base realizes zero.",
+    "correspondence": {
+      "conclusion": "For each natural q at most r the target gives membership of q in the spectrum of attained minimum iteration depths.",
+      "correspondence": "The pair-list witnesses implement literal factorization. The depth predicate asserts an occurrence and excludes every earlier occurrence. The final implication is the pointwise interval inclusion.",
+      "definitions": "The definitions from Section 2 and Section 10 are expressed by alternating factors, a fixed-degree recurrence from B and minimum appearance over all positive degrees.",
+      "hypotheses": "A and B are arbitrary languages. Each occurrence uses a positive degree throughout its history. Downward closure is conditional on attainment of depth r.",
+      "reviewer": "site-review-RQVDRZ13rdssK5vnfHf_Xx3U_QgWZGTAUXUYo1oh27c",
+      "scope": "The frozen manuscript documents the extension from Hughes’s finite alphabet to the target’s arbitrary alphabet type. Section 14 No-Gap Program item 3 revisits the same arbitrary-language depth question.",
+      "source_statement": "Hughes’s Section 10 conjecture on page 8 asks whether every natural depth up through an attained depth belongs to the spectrum of arbitrary languages."
+    },
+    "dependencies": "The proposition imports Mathlib for natural numbers, lists and sets. The mathematical definitions come from Hughes, Sections 2 and 10, and the cited upstream theorem supplies the proposed proof.",
+    "domains": "Words are finite lists and languages are sets of words over a shared alphabet type. Stages are natural numbers and the degree that witnesses an occurrence is positive.",
+    "nonvacuity": "For a unary alphabet, source containing just the one-letter word and base containing just the empty word, depths zero and one both occur.",
+    "preparer": "site-publication-7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
+    "reviewer": "site-review-RQVDRZ13rdssK5vnfHf_Xx3U_QgWZGTAUXUYo1oh27c",
+    "source_sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458",
+    "target_digest": "95186b0008e96a9252c8f5156087dffa24856b32d5ab2f25cc91da1cae260f7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Hughes"
+    ],
+    "locator": "§10, p. 8, Conjecture (Iteration-Depth No-Gap Conjecture), with the definition of the spectrum on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Hughes posed the arbitrary-language conjecture and proved downward closure for finite languages in Theorem 8. TrureTuring’s fixed declaration D5.S1.Words.IterationDepthNoGap.result proves the conjecture over arbitrary alphabets.",
+    "revision": "7b3fd43c171f46183bd1f2c952ef16b89c4d41cb",
+    "sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458"
+  },
+  "source_digest": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458",
+  "sources": {
+    "README.md": {
+      "sha256": "8d9e4ca166fb72aba660ace64a3f0835e2ae3cb1732f7fff5f79cbb6cc768458"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Insertion and depth definitions adapted from TrureTuring's IterationDepthNoGap module. -/\n\nprivate def hughesPairOutput {α : Type*}\n    (pieces : List (List α × List α)) (tail : List α) : List α :=\n  (pieces.map (fun p => p.1 ++ p.2)).flatten ++ tail\n\nprivate def hughesBaseWord {α : Type*}\n    (pieces : List (List α × List α)) (tail : List α) : List α :=\n  (pieces.map Prod.fst).flatten ++ tail\n\nprivate def hughesSourceWord {α : Type*} (pieces : List (List α × List α)) : List α :=\n  (pieces.map Prod.snd).flatten\n\n/-- Literal insertion of degree k with empty factors allowed. -/\ndef hughesFixedDegreeInsertion {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Set (List α) :=\n  {w | ∃ pieces : List (List α × List α), pieces.length = k ∧\n      ∃ tail : List α, hughesBaseWord pieces tail ∈ B ∧ hughesSourceWord pieces ∈ A ∧\n        hughesPairOutput pieces tail = w}\n\n/-- Repeat insertion at the same degree, starting with B at stage zero. -/\ndef hughesFixedDegreeIterate {α : Type*} (k : Nat) (A B : Set (List α)) :\n    Nat → Set (List α)\n  | 0 => B\n  | m + 1 => hughesFixedDegreeInsertion k A (hughesFixedDegreeIterate k A B m)\n\ndef hughesAppearsAt {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) : Prop :=\n  ∃ k, 0 < k ∧ w ∈ hughesFixedDegreeIterate k A B m\n\ndef hughesHasIterationDepth {α : Type*} (A B : Set (List α)) (w : List α) (m : Nat) :\n    Prop :=\n  hughesAppearsAt A B w m ∧ ∀ n < m, ¬ hughesAppearsAt A B w n\n\ndef hughesIterationDepthSpectrum {α : Type*} (A B : Set (List α)) : Set Nat :=\n  {m | ∃ w, hughesHasIterationDepth A B w m}\n\n/-- Every natural number up to an attained minimum depth is also attained. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) (A B : Set (List α)) (r : Nat),\n    r ∈ hughesIterationDepthSpectrum A B → ∀ q ≤ r, q ∈ hughesIterationDepthSpectrum A B\n",
+    "state": "preparing",
+    "target_digest": "95186b0008e96a9252c8f5156087dffa24856b32d5ab2f25cc91da1cae260f7d"
+  },
+  "target_id": "proposition"
+}
